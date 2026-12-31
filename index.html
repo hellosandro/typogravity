@@ -767,9 +767,9 @@
     const char = LETTERS[letterIndex];
     const color = COLORS[letterIndex % COLORS.length];
 
-    // dimensione lettera
+    // dimensione lettera: 45% del lato corto dello schermo
     const baseSize = Math.min(window.innerWidth, window.innerHeight);
-    const fontSize = Math.max(270, baseSize * 0.675);
+    const fontSize = Math.max(180, baseSize * 0.45);
 
     // misura la larghezza reale del carattere per collisione corretta
     const ctx = render.context;
@@ -847,7 +847,7 @@
   function layoutWord() {
     // calcolo il layout della parola con wrap a capo se non ci sta
     const baseSize = Math.min(window.innerWidth, window.innerHeight);
-    const fontSize = Math.max(270, baseSize * 0.675);
+    const fontSize = Math.max(180, baseSize * 0.45);
 
     const ctx = render.context;
     ctx.font = `700 ${fontSize}px "Geist", sans-serif`;
