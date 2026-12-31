@@ -544,6 +544,13 @@
   }
 
   function pickWord() {
+    // override via ?word=ABC per screenshot/debug
+    const forced = new URLSearchParams(location.search).get("word");
+    if (forced && /^[A-Za-z]{1,13}$/.test(forced)) {
+      WORD = forced.toUpperCase();
+      LETTERS = WORD.split("");
+      return;
+    }
     // filtra per sicurezza 7-13 lettere
     const valid = WORD_POOL.filter(w => w.length >= 7 && w.length <= 13);
     WORD = valid[Math.floor(Math.random() * valid.length)];
