@@ -557,15 +557,16 @@
     LETTERS = WORD.split("");
   }
   // palette ispirata al poster di riferimento
+  // colori chiari in testa, blu scuro per ultimo
   const COLORS = [
     "#E8A4B8", // rosa
-    "#3E8D5E", // verde
-    "#1E3F8A", // blu
-    "#D85E3C", // arancio-rosso
-    "#C93B2B", // rosso
     "#E8B93C", // giallo
-    "#A36B4A", // marrone
+    "#D85E3C", // arancio
+    "#3E8D5E", // verde
+    "#C93B2B", // rosso
     "#2B6B9E", // blu acqua
+    "#A36B4A", // marrone
+    "#1E3F8A", // blu
   ];
 
   let engine, render, runner, mouse, mouseConstraint;
@@ -824,7 +825,6 @@
           // chiudo il soffitto dopo qualche secondo
           autoDropTimer = setTimeout(() => {
             rebuildWalls(true);
-            startGravityLoop();
           }, 2500);
         }, 1200);
         return;
