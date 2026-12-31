@@ -759,9 +759,9 @@
     const char = LETTERS[letterIndex];
     const color = COLORS[letterIndex % COLORS.length];
 
-    // dimensione lettera: 40% del lato corto dello schermo
+    // dimensione lettera
     const baseSize = Math.min(window.innerWidth, window.innerHeight);
-    const fontSize = Math.max(180, baseSize * 0.45);
+    const fontSize = Math.max(270, baseSize * 0.675);
 
     // misura la larghezza reale del carattere per collisione corretta
     const ctx = render.context;
@@ -839,36 +839,16 @@
   function layoutWord() {
     // calcolo il layout della parola con wrap a capo se non ci sta
     const baseSize = Math.min(window.innerWidth, window.innerHeight);
-    let fontSize = Math.max(180, baseSize * 0.45);
+    const fontSize = Math.max(270, baseSize * 0.675);
 
     const ctx = render.context;
-    const measureAt = (fs) => {
-      ctx.font = `700 ${fs}px "Geist", sans-serif`;
-      return LETTERS.map(ch => ctx.measureText(ch).width);
-    };
+    ctx.font = `700 ${fontSize}px "Geist", sans-serif`;
 
-    let letterWidths = measureAt(fontSize);
-    const maxWidth = window.innerWidth * 0.94;
-
-    // se la parola sta su una riga con spazio avanzato, la ingrandisco
-    // fino a riempire la larghezza (cap verticale 70% dell'altezza schermo)
-    const gapFactor = -0.05;
-    const oneLineWidth =
-      letterWidths.reduce((s, w) => s + w, 0) +
-      fontSize * gapFactor * (LETTERS.length - 1);
-    if (oneLineWidth > 0 && oneLineWidth < maxWidth) {
-      const widthScale = maxWidth / oneLineWidth;
-      const heightCap = (window.innerHeight * 0.70) / fontSize;
-      const scale = Math.min(widthScale, heightCap, 2.5);
-      if (scale > 1) {
-        fontSize = fontSize * scale;
-        letterWidths = measureAt(fontSize);
-      }
-    }
-
-    const gap = fontSize * gapFactor;      // lettere strette, quasi a toccarsi
+    const letterWidths = LETTERS.map(ch => ctx.measureText(ch).width);
+    const gap = fontSize * -0.05;         // lettere strette, quasi a toccarsi
     const lineHeightFactor = 0.82;
     const lineHeight = fontSize * lineHeightFactor;
+    const maxWidth = window.innerWidth * 0.94;
 
     // costruisco le righe
     const lines = [];
